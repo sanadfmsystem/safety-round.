@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B2A41">
+<title>جولة السلامة اليومية — مدينة الملك سعود الطبية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2A41; --navy2:#24395A; --teal:#0E7C7B; --teal-l:#E3F3F2;
+  --bg:#F2F5F8; --card:#fff; --line:#D6DEE6; --muted:#5B6B7C;
+  --ok:#137547; --ok-l:#DDF3E8; --no:#B42318; --no-l:#FCE4E2; --na:#667085; --na-l:#ECEFF3;
+  --amb:#B54708; --amb-l:#FDF0D5; --blu:#1D5FA8; --blu-l:#E6F0FA;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;background:var(--bg);color:var(--navy);font-size:15px;line-height:1.5;padding-bottom:96px}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+
+/* header */
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--teal)}
+header .wrap{padding-top:18px;padding-bottom:16px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+h1{font-size:21px;font-weight:700;line-height:1.3}
+.sub{color:#AFC3D6;font-size:12px;margin-top:2px;direction:ltr;text-align:right}
+.org{color:#7FD1C9;font-weight:700;font-size:13px;text-align:left;white-space:nowrap}
+.org span{display:block;color:#AFC3D6;font-weight:400;font-size:11px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}
+.m{background:var(--navy2);padding:8px 10px;border-right:3px solid var(--teal)}
+.m small{display:block;color:#AFC3D6;font-size:11px}
+.m b{font-size:14px;font-weight:500}
+.m select{background:transparent;border:0;color:#fff;font-weight:500;font-size:14px;padding:0;width:100%}
+.m select option{color:var(--navy)}
+
+/* summary */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--teal);padding:10px 10px 8px}
+.kpi b{display:block;font-size:22px;font-weight:700;line-height:1.2}
+.kpi small{color:var(--muted);font-size:12px}
+.good b{color:var(--ok)} .mid b{color:var(--amb)} .bad b{color:var(--no)}
+
+/* building tabs */
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.tab{background:var(--card);border:1px solid var(--line);padding:9px 6px 8px;cursor:pointer;text-align:center;position:relative}
+.tab .nm{font-weight:700;font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab .pr{font-size:11px;color:var(--muted)}
+.tab .bar{height:4px;background:var(--na-l);margin-top:6px}
+.tab .bar i{display:block;height:100%;background:var(--teal)}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab.on .pr{color:#AFC3D6}
+.tab.done::after{content:"✓";position:absolute;top:3px;left:6px;font-size:12px;color:var(--teal);font-weight:700}
+.tab.on.done::after{color:#7FD1C9}
+
+/* building panel */
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--teal);color:#fff;padding:10px 12px}
+.bhead h2{font-size:17px}
+.bhead small{color:#CDEDEA;font-size:12px}
+.qbtn{background:#fff;color:var(--teal);border:0;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.grp{background:#DCE8EF;padding:6px 12px;font-weight:700;font-size:13px;display:flex;justify-content:space-between;margin-top:10px}
+.grp em{font-style:normal;font-weight:400;color:var(--muted);font-size:11px;direction:ltr}
+.item{background:var(--card);border:1px solid var(--line);border-top:0;padding:10px 12px}
+.irow{display:flex;gap:10px;align-items:flex-start}
+.num{min-width:24px;height:24px;background:var(--bg);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.txt{flex:1}
+.txt p{font-size:14.5px}
+.ref{font-size:11px;color:var(--muted);direction:ltr;display:inline-block}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:8px;border:1px solid var(--line)}
+.seg button{background:#fff;border:0;border-left:1px solid var(--line);padding:8px 2px;font-size:13px;cursor:pointer;font-weight:500}
+.seg button:last-child{border-left:0}
+.seg .s-ok.on{background:var(--ok);color:#fff}
+.seg .s-no.on{background:var(--no);color:#fff}
+.seg .s-na.on{background:var(--na);color:#fff}
+.item.st-no{border-right:4px solid var(--no)}
+.item.st-ok{border-right:4px solid var(--ok)}
+.item.st-na{border-right:4px solid var(--na)}
+.more{background:none;border:0;color:var(--teal);font-size:12px;margin-top:6px;cursor:pointer;font-weight:500}
+.det{margin-top:10px;padding:10px;background:#FAFBFC;border:1px dashed var(--line)}
+.det label{display:block;font-size:12px;color:var(--muted);margin:6px 0 4px}
+.det textarea,.det input[type=text]{width:100%;border:1px solid var(--line);padding:8px;background:#fff;resize:vertical;font-size:14px}
+.sev{display:flex;gap:6px}
+.sev button{flex:1;border:1px solid var(--line);background:#fff;padding:6px;font-size:13px;cursor:pointer}
+.sev .v-h.on{background:var(--no-l);border-color:var(--no);color:var(--no);font-weight:700}
+.sev .v-m.on{background:var(--amb-l);border-color:var(--amb);color:var(--amb);font-weight:700}
+.sev .v-l.on{background:var(--blu-l);border-color:var(--blu);color:var(--blu);font-weight:700}
+.photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ph{position:relative;width:76px;height:76px;border:1px solid var(--line);background:#fff}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph button{position:absolute;top:-7px;left:-7px;width:22px;height:22px;border-radius:50%;border:0;background:var(--no);color:#fff;font-size:13px;cursor:pointer;line-height:22px}
+.addph{width:76px;height:76px;border:1px dashed var(--teal);color:var(--teal);background:var(--teal-l);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;cursor:pointer;gap:2px}
+.addph svg{width:22px;height:22px;flex:none;display:block}
+.addph span{line-height:1.2;text-align:center;font-size:11px}
+.addph input{display:none}
+.det label.addph{display:flex;margin:0;color:var(--teal)}
+.extra{background:var(--card);border:1px solid var(--line);border-right:4px solid var(--amb);padding:10px 12px;margin-top:8px}
+.extra .xh{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px}
+.del{background:none;border:0;color:var(--no);font-size:12px;cursor:pointer}
+.addx{width:100%;margin-top:10px;background:#fff;border:1px dashed var(--amb);color:var(--amb);padding:10px;font-weight:700;cursor:pointer}
+.sec{margin-top:18px;font-weight:700;font-size:14px;background:var(--navy);color:#fff;padding:7px 12px}
+.notes{width:100%;min-height:80px;border:1px solid var(--line);border-top:0;padding:10px;background:#fff;resize:vertical}
+
+/* action bar */
+.bar-bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(27,42,65,.08);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
+.bar-bottom .wrap{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+.act{border:0;padding:12px 8px;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff}
+.act svg{width:18px;height:18px}
+.a-pdf{background:var(--no)} .a-xls{background:var(--ok)} .a-new{background:var(--bg);color:var(--navy);border:1px solid var(--line)}
+.saved{font-size:11px;color:var(--muted);text-align:center;margin:12px 0 0}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(27,42,65,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
+.modal.show{display:flex}
+.mbox{background:#fff;max-width:420px;width:100%;padding:20px;border-top:4px solid var(--teal)}
+.mbox h3{font-size:17px;margin-bottom:8px}
+.mbox p{color:var(--muted);font-size:14px}
+.mbtns{display:flex;gap:8px;margin-top:16px}
+.mbtns button{flex:1;padding:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+.mbtns .pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:8px 16px;font-size:13px;opacity:0;transition:.25s;z-index:30;pointer-events:none}
+.toast.show{opacity:1}
+
+@media (max-width:620px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .tabs{grid-template-columns:repeat(5,minmax(64px,1fr));overflow-x:auto}
+  h1{font-size:18px}
+  .top{flex-direction:column;gap:6px} .org{text-align:right;white-space:normal}
+}
+
+/* ---------- PRINT (PDF) ---------- */
+#print{display:none}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0;font-size:9.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #app,.bar-bottom,.modal,.toast{display:none!important}
+  #print{display:block}
+}
+.pp{page-break-after:always;break-after:page}
+.pp:last-child{page-break-after:auto;break-after:auto}
+.ph-band{background:#1B2A41;color:#fff;padding:12px 14px;border-bottom:3px solid #0E7C7B;display:flex;justify-content:space-between;align-items:flex-end}
+.ph-band h1{font-size:16pt}
+.ph-band .s{color:#AFC3D6;font-size:8pt;direction:ltr}
+.ph-band .o{color:#7FD1C9;font-weight:700;text-align:left;font-size:10pt}
+.ph-band .o span{display:block;color:#AFC3D6;font-weight:400;font-size:8pt}
+.pinfo{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:8px;border:1px solid #C5D1DC;border-bottom:0;border-left:0}
+.pinfo div{border-left:1px solid #C5D1DC;border-bottom:1px solid #C5D1DC;padding:5px 8px;font-size:9pt}
+.pinfo small{color:#5B6B7C;display:block;font-size:7.5pt}
+.pt{width:100%;border-collapse:collapse;margin-top:6px;font-size:8.6pt}
+.pt th{background:#1B2A41;color:#fff;padding:5px 4px;border:1px solid #1B2A41;font-weight:700}
+.pt td{border:1px solid #C5D1DC;padding:4px 5px;vertical-align:top}
+.pt .c{text-align:center;white-space:nowrap}
+.pt .g td{background:#DCE8EF;font-weight:700}
+.pt .tot td{background:#EEF3F7;font-weight:700}
+.pt .r{direction:ltr;text-align:center;color:#5B6B7C;font-size:7.5pt;white-space:nowrap}
+.k-ok{color:#137547;font-weight:700;background:#DDF3E8} .k-no{color:#B42318;font-weight:700;background:#FCE4E2} .k-na{color:#667085;background:#ECEFF3} .k-h{color:#B42318;font-weight:700} .k-m{color:#B54708;font-weight:700} .k-l{color:#1D5FA8;font-weight:700}
+.psec{background:#0E7C7B;color:#fff;font-weight:700;padding:5px 8px;margin-top:10px;font-size:10pt;display:flex;justify-content:space-between}
+.psec em{font-style:normal;font-weight:400;color:#CDEDEA;font-size:8pt}
+.pk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.pk div{border:1px solid #C5D1DC;border-top:3px solid #0E7C7B;padding:6px 8px}
+.pk b{display:block;font-size:15pt}
+.pk small{color:#5B6B7C;font-size:7.5pt}
+.pnotes{border:1px solid #C5D1DC;min-height:40px;padding:6px 8px;white-space:pre-wrap;font-size:9pt}
+.psig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.psig div{border:1px solid #C5D1DC}
+.psig b{display:block;background:#1B2A41;color:#fff;text-align:center;padding:4px;font-size:9pt}
+.psig p{padding:6px 8px;font-size:8.5pt;color:#5B6B7C;border-bottom:1px dotted #C5D1DC;min-height:26px}
+.psig p:last-child{border:0}
+.pgal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.pgal figure{border:1px solid #C5D1DC;break-inside:avoid;page-break-inside:avoid}
+.pgal img{width:100%;height:150px;object-fit:cover;display:block}
+.pgal figcaption{font-size:7.5pt;padding:3px 5px;color:#1B2A41}
+.pfoot{margin-top:10px;font-size:7.5pt;color:#98A6B5;display:flex;justify-content:space-between;border-top:1px solid #E4EAF0;padding-top:4px}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <h1>جولة السلامة اليومية</h1>
+          <div class="sub">Daily Safety Round | OSHA 29 CFR 1910</div>
+        </div>
+        <div class="org" id="orgName"></div>
+      </div>
+      <div class="meta">
+        <div class="m"><small>المفتش</small><b id="mInspector"></b></div>
+        <div class="m"><small>التاريخ</small><b id="mDate"></b></div>
+        <div class="m"><small>بداية الجولة</small><b id="mStart"></b></div>
+        <div class="m"><small>الوردية</small>
+          <select id="mShift"><option>صباحية</option><option>مسائية</option><option>ليلية</option></select></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="kpis" id="kpis"></div>
+    <div class="tabs" id="tabs"></div>
+    <section id="panel"></section>
+
+    <div class="sec">ملاحظات عامة وتوصيات الجولة</div>
+    <textarea class="notes" id="gNotes" placeholder="اكتب أي ملاحظات أو توصيات عامة للجولة..."></textarea>
+    <p class="saved" id="saved">يتم حفظ الجولة تلقائيًا على هذا الجهاز</p>
+  </main>
+</div>
+
+<div class="bar-bottom">
+  <div class="wrap">
+    <button class="act a-pdf" id="btnPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>تصدير PDF</button>
+    <button class="act a-xls" id="btnXls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>تصدير Excel</button>
+    <button class="act a-new" id="btnNew">جولة جديدة</button>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="mbox"><h3 id="mTitle"></h3><p id="mText"></p><div class="mbtns" id="mBtns"></div></div></div>
+<div class="toast" id="toast"></div>
+<div id="print"></div>
+
+<script>
+/* =========================================================
+   الإعدادات — عدّل هنا فقط
+   ========================================================= */
+const CONFIG = {
+  inspector: "فهد المطيري",
+  inspectorTitle: "مفتش سلامة",
+  hospitalAr: "مدينة الملك سعود الطبية",
+  hospitalEn: "King Saud Medical City",
+  buildings: ["المبنى 1", "المبنى 2", "المبنى 3", "المبنى 4", "المبنى 5"],
+  signers: ["مفتش السلامة", "مشرف السلامة", "المهندس المسؤول"],
+  groups: [
+    { ar: "المخارج والممرات", en: "Exits & Walkways", items: [
+      ["مخارج الطوارئ ومساراتها خالية من العوائق والتخزين", "1910.37(a)(3)"],
+      ["لافتات المخرج (EXIT) مضاءة وواضحة", "1910.37(b)"],
+      ["الأرضيات جافة وخالية من مخاطر الانزلاق والتعثر", "1910.22(a)"] ] },
+    { ar: "السلامة من الحريق", en: "Fire Safety", items: [
+      ["طفايات الحريق في أماكنها، صالحة، ويسهل الوصول إليها", "1910.157(c)"],
+      ["مسافة 46 سم أسفل رشاشات الحريق خالية من التخزين", "1910.159(c)(10)"],
+      ["المواد القابلة للاشتعال مخزّنة بشكل آمن وبكميات محدودة", "1910.106"] ] },
+    { ar: "السلامة الكهربائية", en: "Electrical", items: [
+      ["مسافة 91 سم أمام اللوحات الكهربائية خالية", "1910.303(g)"],
+      ["الكوابل والمقابس سليمة ولا توجد أسلاك مكشوفة", "1910.334(a)"] ] },
+    { ar: "المواد الخطرة ومكافحة العدوى", en: "Chemicals & Biohazards", items: [
+      ["المواد الكيميائية معلّمة وصحائف بيانات السلامة SDS متاحة", "1910.1200"],
+      ["حاويات الأدوات الحادة سليمة ومغلقة وغير ممتلئة", "1910.1030(d)(4)"],
+      ["النفايات الطبية في أكياس معلّمة بشعار الخطر الحيوي", "1910.1030(g)(1)"],
+      ["أسطوانات الغاز مثبتة ومؤمنة ضد السقوط", "1910.101(b)"] ] },
+    { ar: "الوقاية الشخصية والتدبير المنزلي", en: "PPE & Housekeeping", items: [
+      ["الموظفون يرتدون معدات الوقاية الشخصية المناسبة", "1910.132"],
+      ["محطات غسيل العيون متوفرة وتعمل", "1910.151(c)"],
+      ["النظافة والترتيب العام لمنطقة العمل", "1910.141(a)(3)"] ] }
+  ]
+};
+/* ========================================================= */
+
+const ITEMS = CONFIG.groups.flatMap(g => g.items.map(([t, r]) => ({ t, r, g: g.ar })));
+const ST = { ok: "مطابق", no: "غير مطابق", na: "لا ينطبق" };
+const SEV = { h: "عالية", m: "متوسطة", l: "منخفضة" };
+const KEY = "ksmc-safety-round-v1";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ---------- dates ---------- */
+const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const fmtG = d => new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
+const fmtGs = d => new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric" }).format(d);
+const fmtH = d => { try { return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch (e) { return ""; } };
+const fmtT = d => new Intl.DateTimeFormat("ar-SA-u-nu-latn", { hour: "numeric", minute: "2-digit", hour12: true }).format(d);
+const autoShift = d => { const h = d.getHours(); return h >= 7 && h < 15 ? "صباحية" : h >= 15 && h < 23 ? "مسائية" : "ليلية"; };
+
+/* ---------- state ---------- */
+let S = null, cur = 0;
+function newRound() {
+  const now = new Date();
+  return {
+    date: dayKey(now), started: now.toISOString(), shift: autoShift(now), notes: "",
+    reportNo: "KSMC-SR-" + dayKey(now).replace(/-/g, ""),
+    buildings: CONFIG.buildings.map(name => ({
+      name, items: ITEMS.map(() => ({ s: "", sev: "", note: "", ph: [], open: false })), extras: []
+    }))
+  };
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  $("#saved").textContent = "تم الحفظ تلقائيًا " + fmtT(new Date());
+}
+function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+
+/* ---------- photos (IndexedDB, on this device only) ---------- */
+const PH = {};
+const IDB = {
+  db: null,
+  open() { return new Promise(res => { try { const r = indexedDB.open("ksmc-safety", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("photos", { keyPath: "id" });
+    r.onsuccess = () => { this.db = r.result; res(); }; r.onerror = () => res(); } catch (e) { res(); } }); },
+  tx(mode) { return this.db ? this.db.transaction("photos", mode).objectStore("photos") : null; },
+  put(p) { const s = this.tx("readwrite"); if (s) s.put(p); },
+  del(id) { const s = this.tx("readwrite"); if (s) s.delete(id); },
+  clear() { const s = this.tx("readwrite"); if (s) s.clear(); },
+  all() { return new Promise(res => { const s = this.tx("readonly"); if (!s) return res([]);
+    const r = s.getAll(); r.onsuccess = () => res(r.result || []); r.onerror = () => res([]); }); }
+};
+function compress(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const max = 1280, k = Math.min(1, max / Math.max(img.width, img.height));
+      const w = Math.round(img.width * k), h = Math.round(img.height * k);
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      res({ id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), data: c.toDataURL("image/jpeg", 0.72), w, h });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(); };
+    img.src = url;
+  });
+}
+async function addPhotos(files, list) {
+  for (const f of files) {
+    try { const p = await compress(f); PH[p.id] = p; IDB.put(p); list.push(p.id); }
+    catch (e) { toast("تعذّر قراءة الصورة"); }
+  }
+  save(); renderPanel(); renderTabs();
+}
+function removePhoto(list, id) {
+  const i = list.indexOf(id); if (i > -1) list.splice(i, 1);
+  delete PH[id]; IDB.del(id); save(); renderPanel();
+}
+
+/* ---------- stats ---------- */
+function stats(b) {
+  const c = { ok: 0, no: 0, na: 0, pend: 0, high: 0 };
+  b.items.forEach(it => { if (it.s) c[it.s]++; else c.pend++; if (it.s === "no" && it.sev === "h") c.high++; });
+  b.extras.forEach(x => { if (x.sev === "h") c.high++; });
+  c.pct = c.ok + c.no ? c.ok / (c.ok + c.no) : null;
+  c.findings = c.no + b.extras.length;
+  c.done = c.pend === 0;
+  return c;
+}
+function total() {
+  const t = { ok: 0, no: 0, na: 0, pend: 0, high: 0, findings: 0, done: 0 };
+  S.buildings.forEach(b => { const s = stats(b); ["ok", "no", "na", "pend", "high", "findings"].forEach(k => t[k] += s[k]); if (s.done) t.done++; });
+  t.pct = t.ok + t.no ? t.ok / (t.ok + t.no) : null;
+  return t;
+}
+const pctTxt = p => p == null ? "—" : Math.round(p * 100) + "%";
+const pctCls = p => p == null ? "" : p >= 0.9 ? "good" : p >= 0.75 ? "mid" : "bad";
+const rating = p => p == null ? "—" : p >= 0.9 ? "ممتاز" : p >= 0.75 ? "جيد" : "يحتاج تحسين";
+
+/* ---------- render ---------- */
+function renderHeader() {
+  const d = new Date(S.started);
+  $("#orgName").innerHTML = `${CONFIG.hospitalAr}<span>${CONFIG.hospitalEn}</span>`;
+  $("#mInspector").textContent = `${CONFIG.inspector} — ${CONFIG.inspectorTitle}`;
+  $("#mDate").textContent = fmtG(d);
+  $("#mStart").textContent = fmtT(d);
+  $("#mShift").value = S.shift;
+  $("#gNotes").value = S.notes;
+}
+function renderKpis() {
+  const t = total();
+  $("#kpis").innerHTML = `
+    <div class="kpi ${pctCls(t.pct)}"><b>${pctTxt(t.pct)}</b><small>نسبة الالتزام الكلية</small></div>
+    <div class="kpi"><b>${t.done} / ${S.buildings.length}</b><small>مبانٍ مكتملة</small></div>
+    <div class="kpi ${t.findings ? "mid" : ""}"><b>${t.findings}</b><small>ملاحظات مسجّلة</small></div>
+    <div class="kpi ${t.high ? "bad" : ""}"><b>${t.high}</b><small>عالية الخطورة</small></div>`;
+}
+function renderTabs() {
+  $("#tabs").innerHTML = S.buildings.map((b, i) => {
+    const s = stats(b), answered = ITEMS.length - s.pend;
+    return `<button class="tab ${i === cur ? "on" : ""} ${s.done ? "done" : ""}" data-b="${i}">
+      <span class="nm">${esc(b.name)}</span><span class="pr">${answered}/${ITEMS.length} · ${pctTxt(s.pct)}</span>
+      <div class="bar"><i style="width:${answered / ITEMS.length * 100}%"></i></div></button>`;
+  }).join("");
+  renderKpis();
+}
+const camIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`;
+function photosHtml(list, path) {
+  return `<div class="photos">${list.map(id => PH[id] ? `<div class="ph"><img src="${PH[id].data}" alt=""><button data-delph="${path}|${id}">×</button></div>` : "").join("")}
+    <label class="addph">${camIcon}<span>إرفاق صورة</span><input type="file" accept="image/*" multiple data-addph="${path}"></label></div>`;
+}
+function sevHtml(val, path) {
+  return `<div class="sev">${Object.entries(SEV).map(([k, v]) => `<button class="v-${k} ${val === k ? "on" : ""}" data-sev="${path}|${k}">${v}</button>`).join("")}</div>`;
+}
+function renderPanel() {
+  const b = S.buildings[cur], s = stats(b);
+  let h = `<div class="bhead"><div><h2>${esc(b.name)}</h2><small>${ITEMS.length - s.pend} من ${ITEMS.length} بند · الالتزام ${pctTxt(s.pct)}</small></div>
+    ${s.pend ? `<button class="qbtn" data-fill="1">الباقي مطابق</button>` : ""}</div>`;
+  let n = 0;
+  CONFIG.groups.forEach(g => {
+    h += `<div class="grp"><span>${g.ar}</span><em>${g.en}</em></div>`;
+    g.items.forEach(() => {
+      const i = n++, it = b.items[i], open = it.s === "no" || it.open;
+      h += `<div class="item ${it.s ? "st-" + it.s : ""}">
+        <div class="irow"><span class="num">${i + 1}</span><div class="txt"><p>${esc(ITEMS[i].t)}</p><span class="ref">OSHA ${ITEMS[i].r}</span></div></div>
+        <div class="seg">${Object.entries(ST).map(([k, v]) => `<button class="s-${k} ${it.s === k ? "on" : ""}" data-st="${i}|${k}">${v}</button>`).join("")}</div>
+        ${open ? `<div class="det">
+            ${it.s === "no" ? `<label>درجة الخطورة</label>${sevHtml(it.sev, "i" + i)}` : ""}
+            <label>${it.s === "no" ? "وصف الملاحظة والإجراء المطلوب" : "ملاحظة"}</label>
+            <textarea rows="2" data-note="${i}">${esc(it.note)}</textarea>
+            ${photosHtml(it.ph, "i" + i)}</div>`
+          : `<button class="more" data-open="${i}">+ ملاحظة / صورة</button>`}
+      </div>`;
+    });
+  });
+  h += `<div class="grp"><span>ملاحظات إضافية</span><em>Other Findings</em></div>`;
+  b.extras.forEach((x, j) => {
+    h += `<div class="extra"><div class="xh"><span>ملاحظة إضافية ${j + 1}</span><button class="del" data-delx="${j}">حذف</button></div>
+      <div class="det" style="border:0;padding:0;background:none;margin-top:4px">
+      <label>الموقع داخل المبنى</label>
+      <input type="text" data-x="${j}|loc" value="${esc(x.loc)}" placeholder="مثال: الدور الثاني — الممر الشرقي">
+      <label>وصف الملاحظة</label><textarea rows="2" data-x="${j}|desc">${esc(x.desc)}</textarea>
+      <label>الإجراء المطلوب</label><textarea rows="1" data-x="${j}|act">${esc(x.act)}</textarea>
+      <label>درجة الخطورة</label>${sevHtml(x.sev, "x" + j)}
+      ${photosHtml(x.ph, "x" + j)}</div></div>`;
+  });
+  h += `<button class="addx" data-addx="1">+ إضافة ملاحظة أخرى في ${esc(b.name)}</button>`;
+  $("#panel").innerHTML = h;
+}
+function renderAll() { renderHeader(); renderTabs(); renderPanel(); }
+
+/* ---------- events ---------- */
+const target = path => { const b = S.buildings[cur]; return path[0] === "i" ? b.items[+path.slice(1)] : b.extras[+path.slice(1)]; };
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-b],[data-st],[data-sev],[data-open],[data-delph],[data-addx],[data-delx],[data-fill]");
+  if (!el) return;
+  const b = S.buildings[cur], d = el.dataset;
+  if (d.b !== undefined) { cur = +d.b; renderTabs(); renderPanel(); window.scrollTo({ top: $("#tabs").offsetTop - 8, behavior: "smooth" }); return; }
+  if (d.st) { const [i, k] = d.st.split("|"); const it = b.items[+i]; it.s = it.s === k ? "" : k; if (it.s !== "no") it.sev = ""; }
+  if (d.sev) { const [p, k] = d.sev.split("|"); const t = target(p); t.sev = t.sev === k ? "" : k; }
+  if (d.open) b.items[+d.open].open = true;
+  if (d.delph) { const [p, id] = d.delph.split("|"); return removePhoto(target(p).ph, id); }
+  if (d.addx) b.extras.push({ loc: "", desc: "", act: "", sev: "", ph: [] });
+  if (d.delx) { b.extras[+d.delx].ph.forEach(id => { delete PH[id]; IDB.del(id); }); b.extras.splice(+d.delx, 1); }
+  if (d.fill) b.items.forEach(it => { if (!it.s) it.s = "ok"; });
+  save(); renderTabs(); renderPanel();
+});
+document.addEventListener("input", e => {
+  const d = e.target.dataset, b = S.buildings[cur];
+  if (d.note !== undefined) b.items[+d.note].note = e.target.value;
+  else if (d.x) { const [j, f] = d.x.split("|"); b.extras[+j][f] = e.target.value; }
+  else if (e.target.id === "gNotes") S.notes = e.target.value;
+  else return;
+  save();
+});
+document.addEventListener("change", e => {
+  if (e.target.dataset.addph) { addPhotos([...e.target.files], target(e.target.dataset.addph).ph); e.target.value = ""; }
+  if (e.target.id === "mShift") { S.shift = e.target.value; save(); }
+});
+
+/* ---------- modal / toast ---------- */
+function modal(title, text, buttons) {
+  $("#mTitle").textContent = title; $("#mText").textContent = text;
+  $("#mBtns").innerHTML = ""; buttons.forEach(([label, fn, pri]) => {
+    const btn = document.createElement("button"); btn.textContent = label; if (pri) btn.className = "pri";
+    btn.onclick = () => { $("#modal").classList.remove("show"); fn && fn(); }; $("#mBtns").appendChild(btn);
+  });
+  $("#modal").classList.add("show");
+}
+let tt; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2200); }
+function startNew() { IDB.clear(); Object.keys(PH).forEach(k => delete PH[k]); S = newRound(); cur = 0; save(); renderAll(); toast("بدأت جولة جديدة"); }
+$("#btnNew").onclick = () => modal("بدء جولة جديدة؟", "سيتم مسح بيانات وصور الجولة الحالية من هذا الجهاز. تأكد أنك صدّرت التقرير قبل ذلك.",
+  [["نعم، جولة جديدة", startNew, true], ["إلغاء"]]);
+
+/* ---------- PDF (print layout) ---------- */
+const stCell = s => s ? `<td class="c k-${s}">${ST[s]}</td>` : `<td class="c">—</td>`;
+const sevCell = v => v ? `<td class="c k-${v}">${SEV[v]}</td>` : `<td class="c">—</td>`;
+function fileBase() { return "تقرير_جولة_السلامة_" + S.date; }
+function buildPrint() {
+  const d = new Date(S.started), t = total(), now = new Date();
+  const band = sub => `<div class="ph-band"><div><h1>تقرير جولة السلامة اليومية${sub ? " — " + esc(sub) : ""}</h1><div class="s">Daily Safety Round Report | OSHA 29 CFR 1910</div></div>
+    <div class="o">${CONFIG.hospitalAr}<span>${CONFIG.hospitalEn}</span></div></div>`;
+  const foot = `<div class="pfoot"><span>${CONFIG.hospitalAr} — ${esc(S.reportNo)}</span><span>${CONFIG.inspector} · ${fmtGs(d)}</span></div>`;
+  let h = `<div class="pp">${band()}
+    <div class="pinfo">
+      <div><small>المفتش</small>${CONFIG.inspector} — ${CONFIG.inspectorTitle}</div>
+      <div><small>التاريخ</small>${fmtG(d)}</div>
+      <div><small>التاريخ الهجري</small>${fmtH(d)}</div>
+      <div><small>بداية الجولة</small>${fmtT(d)}</div>
+      <div><small>الوردية</small>${esc(S.shift)}</div>
+      <div><small>رقم التقرير</small><span dir="ltr">${esc(S.reportNo)}</span></div>
+    </div>
+    <div class="pk">
+      <div><b class="${t.pct == null ? "" : t.pct >= .9 ? "k-ok" : t.pct >= .75 ? "k-m" : "k-no"}" style="background:none">${pctTxt(t.pct)}</b><small>نسبة الالتزام الكلية — ${rating(t.pct)}</small></div>
+      <div><b>${t.done} / ${S.buildings.length}</b><small>مبانٍ مكتملة الفحص</small></div>
+      <div><b>${t.findings}</b><small>ملاحظات مسجّلة</small></div>
+      <div><b class="${t.high ? "k-h" : ""}">${t.high}</b><small>ملاحظات عالية الخطورة</small></div>
+    </div>
+    <div class="psec">ملخص المباني <em>Buildings Summary</em></div>
+    <table class="pt"><tr><th>المبنى</th><th>مطابق</th><th>غير مطابق</th><th>لا ينطبق</th><th>لم يُقيَّم</th><th>ملاحظات</th><th>عالية الخطورة</th><th>نسبة الالتزام</th></tr>
+    ${S.buildings.map(b => { const s = stats(b); return `<tr><td>${esc(b.name)}</td><td class="c">${s.ok}</td><td class="c">${s.no}</td><td class="c">${s.na}</td><td class="c">${s.pend}</td><td class="c">${s.findings}</td><td class="c ${s.high ? "k-h" : ""}">${s.high}</td><td class="c"><b>${pctTxt(s.pct)}</b></td></tr>`; }).join("")}
+    <tr class="tot"><td>الإجمالي</td><td class="c">${t.ok}</td><td class="c">${t.no}</td><td class="c">${t.na}</td><td class="c">${t.pend}</td><td class="c">${t.findings}</td><td class="c">${t.high}</td><td class="c">${pctTxt(t.pct)}</td></tr></table>
+    <div class="psec">ملاحظات عامة وتوصيات <em>Remarks</em></div>
+    <div class="pnotes">${esc(S.notes) || "—"}</div>
+    <div class="psig">${CONFIG.signers.map((s, i) => `<div><b>${s}</b><p>الاسم: ${i === 0 ? CONFIG.inspector : ""}</p><p>التوقيع:</p></div>`).join("")}</div>
+    <div class="pfoot"><span>نسبة الالتزام = المطابق ÷ (المطابق + غير المطابق) · ممتاز ≥ 90% · جيد ≥ 75%</span><span>تاريخ الإصدار: ${fmtGs(now)} ${fmtT(now)}</span></div>
+  </div>`;
+  S.buildings.forEach(b => {
+    const s = stats(b);
+    let rows = "", n = 0;
+    CONFIG.groups.forEach(g => {
+      rows += `<tr class="g"><td colspan="6">${g.ar} · ${g.en}</td></tr>`;
+      g.items.forEach(() => { const i = n++, it = b.items[i];
+        rows += `<tr><td class="c">${i + 1}</td><td>${esc(ITEMS[i].t)}</td><td class="r">${ITEMS[i].r}</td>${stCell(it.s)}${it.s === "no" ? sevCell(it.sev) : "<td class='c'>—</td>"}<td>${esc(it.note)}${it.ph.length ? ` <small>(📷 ${it.ph.length})</small>` : ""}</td></tr>`; });
+    });
+    const finds = [];
+    b.items.forEach((it, i) => { if (it.s === "no") finds.push({ where: "بند " + (i + 1), desc: ITEMS[i].t + (it.note ? " — " + it.note : ""), sev: it.sev, act: "" }); });
+    b.extras.forEach(x => finds.push({ where: x.loc || "—", desc: x.desc, sev: x.sev, act: x.act }));
+    const pics = [];
+    b.items.forEach((it, i) => it.ph.forEach(id => PH[id] && pics.push([PH[id], `بند ${i + 1}: ${ITEMS[i].t}`])));
+    b.extras.forEach((x, j) => x.ph.forEach(id => PH[id] && pics.push([PH[id], `ملاحظة إضافية ${j + 1}${x.loc ? " — " + x.loc : ""}`])));
+    h += `<div class="pp">${band(b.name)}
+      <div class="pk"><div><b>${pctTxt(s.pct)}</b><small>نسبة الالتزام — ${rating(s.pct)}</small></div><div><b>${s.no}</b><small>بنود غير مطابقة</small></div>
+      <div><b>${b.extras.length}</b><small>ملاحظات إضافية</small></div><div><b class="${s.high ? "k-h" : ""}">${s.high}</b><small>عالية الخطورة</small></div></div>
+      <div class="psec">قائمة الفحص <em>Checklist</em></div>
+      <table class="pt"><colgroup><col style="width:5%"><col style="width:39%"><col style="width:14%"><col style="width:11%"><col style="width:9%"><col style="width:22%"></colgroup><tr><th>م</th><th>بند الفحص</th><th>مرجع OSHA</th><th>الحالة</th><th>الخطورة</th><th>ملاحظة</th></tr>${rows}</table>
+      ${finds.length ? `<div class="psec">الملاحظات والإجراءات التصحيحية <em>Findings</em></div>
+      <table class="pt"><tr><th>م</th><th>الموقع</th><th>وصف الملاحظة</th><th>الخطورة</th><th>الإجراء المطلوب</th></tr>
+      ${finds.map((f, k) => `<tr><td class="c">${k + 1}</td><td>${esc(f.where)}</td><td>${esc(f.desc)}</td>${sevCell(f.sev)}<td>${esc(f.act)}</td></tr>`).join("")}</table>` : ""}
+      ${pics.length ? `<div class="psec">الصور المرفقة <em>Photos</em></div><div class="pgal">${pics.map(([p, c]) => `<figure><img src="${p.data}"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>` : ""}
+      ${foot}</div>`;
+  });
+  $("#print").innerHTML = h;
+}
+$("#btnPdf").onclick = () => {
+  buildPrint();
+  const old = document.title; document.title = fileBase();
+  const restore = () => { document.title = old; window.removeEventListener("afterprint", restore); };
+  window.addEventListener("afterprint", restore);
+  setTimeout(() => window.print(), 150);
+};
+
+/* ---------- Excel (.xlsx written in the browser, no libraries) ---------- */
+const XL = (() => {
+  const enc = new TextEncoder();
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function zip(files) {
+    const parts = [], cen = []; let off = 0;
+    const u16 = v => [v & 255, (v >>> 8) & 255], u32 = v => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+    files.forEach(f => {
+      const name = enc.encode(f.name), data = typeof f.data === "string" ? enc.encode(f.data) : f.data, crc = crc32(data);
+      const common = [...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(name.length), ...u16(0)];
+      const lh = new Uint8Array([...u32(0x04034b50), ...common]);
+      parts.push(lh, name, data);
+      cen.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...common, ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), name);
+      off += lh.length + name.length + data.length;
+    });
+    const cenLen = cen.reduce((a, b) => a + b.length, 0);
+    const end = new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(cenLen), ...u32(off), ...u16(0)]);
+    return new Blob([...parts, ...cen, end], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  }
+  const x = s => String(s ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const col = n => { let s = ""; n++; while (n) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+  // styles
+  const FONTS = [["10", "000000", 0], ["16", "FFFFFF", 1], ["9", "AFC3D6", 0], ["10", "FFFFFF", 1], ["10", "1B2A41", 1], ["10", "137547", 1], ["10", "B42318", 1], ["10", "667085", 1], ["10", "B54708", 1], ["10", "1D5FA8", 1], ["14", "1B2A41", 1], ["9", "5B6B7C", 0]];
+  const FILLS = ["1B2A41", "EEF3F7", "DDF3E8", "FCE4E2", "ECEFF3", "FDF0D5", "E6F0FA", "DCE8EF", "0E7C7B"]; // index +2
+  const ST = { // name: [font, fill(-1 none), border, align, numFmt]
+    def: [0, -1, 0, "r", 0], title: [1, 0, 0, "r", 0], sub: [2, 0, 0, "r", 0], th: [3, 0, 1, "c", 0], label: [4, 1, 1, "r", 0],
+    text: [0, -1, 1, "r", 0], c: [0, -1, 1, "c", 0], ok: [5, 2, 1, "c", 0], no: [6, 3, 1, "c", 0], na: [7, 4, 1, "c", 0],
+    h: [6, 3, 1, "c", 0], m: [8, 5, 1, "c", 0], l: [9, 6, 1, "c", 0], grp: [4, 7, 1, "r", 0], sec: [3, 8, 0, "r", 0],
+    big: [10, 1, 1, "c", 0], tot: [4, 1, 1, "c", 0], muted: [11, -1, 1, "c", 0], cap: [4, -1, 0, "r", 0]
+  };
+  const SN = Object.keys(ST);
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="${FONTS.length}">${FONTS.map(([sz, c, b]) => `<font>${b ? "<b/>" : ""}<sz val="${sz}"/><color rgb="FF${c}"/><name val="Arial"/><family val="2"/></font>`).join("")}</fonts>
+<fills count="${FILLS.length + 2}"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${FILLS.map(c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`).join("")}</fills>
+<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>${["left", "right", "top", "bottom"].map(s => `<${s} style="thin"><color rgb="FFC5D1DC"/></${s}>`).join("")}<diagonal/></border></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="${SN.length}">${SN.map(n => { const [f, fi, b, a] = ST[n];
+    return `<xf numFmtId="0" fontId="${f}" fillId="${fi < 0 ? 0 : fi + 2}" borderId="${b}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="${a === "c" ? "center" : "right"}" vertical="center" wrapText="1" readingOrder="2"/></xf>`; }).join("")}</cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+
+  function Sheet(name, widths) {
+    const rows = {}, merges = [], heights = {}, images = [];
+    const api = {
+      name, widths, rows, merges, heights, images,
+      set(r, c, v, st = "text") { (rows[r] = rows[r] || {})[c] = [v, SN.indexOf(st)]; },
+      merge(r1, c1, r2, c2, v, st = "text") { for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) api.set(r, c, r === r1 && c === c1 ? v : null, st); if (r1 !== r2 || c1 !== c2) merges.push(`${col(c1)}${r1}:${col(c2)}${r2}`); },
+      h(r, pt) { heights[r] = pt; },
+      img(r, c, photo, wpx) { images.push({ r, c, photo, w: wpx, hgt: Math.round(wpx * photo.h / photo.w) }); }
+    };
+    return api;
+  }
+  function sheetXml(sh, drawRel) {
+    const rs = Object.keys(sh.rows).map(Number).sort((a, b) => a - b);
+    const data = rs.map(r => `<row r="${r}"${sh.heights[r] ? ` ht="${sh.heights[r]}" customHeight="1"` : ""}>${Object.keys(sh.rows[r]).map(Number).sort((a, b) => a - b).map(c => {
+      const [v, s] = sh.rows[r][c], ref = col(c) + r;
+      if (v === null || v === undefined || v === "") return `<c r="${ref}" s="${s}"/>`;
+      if (typeof v === "number") return `<c r="${ref}" s="${s}"><v>${v}</v></c>`;
+      return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+    }).join("")}</row>`).join("");
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView rightToLeft="1" showGridLines="0" workbookViewId="0"/></sheetViews>
+<sheetFormatPr defaultRowHeight="15"/><cols>${sh.widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols>
+<sheetData>${data}</sheetData>${sh.merges.length ? `<mergeCells count="${sh.merges.length}">${sh.merges.map(m => `<mergeCell ref="${m}"/>`).join("")}</mergeCells>` : ""}
+<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/>${drawRel ? `<drawing r:id="rId1"/>` : ""}</worksheet>`;
+  }
+  function drawingXml(imgs, base) {
+    const E = 9525;
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+${imgs.map((im, k) => `<xdr:oneCellAnchor><xdr:from><xdr:col>${im.c}</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${im.r - 1}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:ext cx="${im.w * E}" cy="${im.hgt * E}"/>
+<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="${k + 2}" name="Photo ${k + 1}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId${k + 1}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>
+<xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${im.w * E}" cy="${im.hgt * E}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>`).join("")}</xdr:wsDr>`;
+  }
+  const b64 = d => { const s = atob(d.split(",")[1]); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+  function build(sheets) {
+    const R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+    const files = [], ct = [];
+    let imgN = 0, drN = 0;
+    sheets.forEach((sh, i) => {
+      const hasImg = sh.images.length > 0;
+      files.push({ name: `xl/worksheets/sheet${i + 1}.xml`, data: sheetXml(sh, hasImg) });
+      ct.push(`<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`);
+      if (hasImg) {
+        drN++;
+        files.push({ name: `xl/worksheets/_rels/sheet${i + 1}.xml.rels`, data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/drawing" Target="../drawings/drawing${drN}.xml"/></Relationships>` });
+        files.push({ name: `xl/drawings/drawing${drN}.xml`, data: drawingXml(sh.images) });
+        ct.push(`<Override PartName="/xl/drawings/drawing${drN}.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>`);
+        files.push({ name: `xl/drawings/_rels/drawing${drN}.xml.rels`, data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sh.images.map((im, k) => { imgN++; files.push({ name: `xl/media/image${imgN}.jpeg`, data: b64(im.photo.data) }); return `<Relationship Id="rId${k + 1}" Type="${R}/image" Target="../media/image${imgN}.jpeg"/>`; }).join("")}</Relationships>` });
+      }
+    });
+    files.unshift(
+      { name: "[Content_Types].xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${ct.join("")}</Types>` },
+      { name: "_rels/.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+      { name: "xl/workbook.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><bookViews><workbookView/></bookViews><sheets>${sheets.map((s, i) => `<sheet name="${x(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>` },
+      { name: "xl/_rels/workbook.xml.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="${R}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="${R}/styles" Target="styles.xml"/></Relationships>` },
+      { name: "xl/styles.xml", data: styles }
+    );
+    return zip(files);
+  }
+  return { Sheet, build };
+})();
+
+function sheetName(n, used) {
+  let s = String(n).replace(/[\[\]:*?\/\\]/g, " ").trim().slice(0, 28) || "مبنى";
+  let k = s, i = 2; while (used.has(k)) k = s + " " + i++; used.add(k); return k;
+}
+function exportXlsx() {
+  const d = new Date(S.started), t = total(), used = new Set(["الملخص", "الصور"]), sheets = [];
+  // summary
+  const sm = XL.Sheet("الملخص", [22, 12, 12, 12, 12, 12, 13, 14]);
+  sm.merge(1, 0, 1, 7, "تقرير جولة السلامة اليومية — " + CONFIG.hospitalAr, "title"); sm.h(1, 30);
+  sm.merge(2, 0, 2, 7, "Daily Safety Round Report | OSHA 29 CFR 1910 | " + CONFIG.hospitalEn, "sub");
+  const info = [["المفتش", CONFIG.inspector + " — " + CONFIG.inspectorTitle, "التاريخ", fmtG(d)], ["التاريخ الهجري", fmtH(d), "بداية الجولة", fmtT(d)], ["الوردية", S.shift, "رقم التقرير", S.reportNo]];
+  info.forEach((r, k) => { const row = 4 + k; sm.set(row, 0, r[0], "label"); sm.merge(row, 1, row, 3, r[1], "text"); sm.set(row, 4, r[2], "label"); sm.merge(row, 5, row, 7, r[3], "text"); sm.h(row, 20); });
+  sm.merge(8, 0, 8, 1, pctTxt(t.pct), "big"); sm.merge(8, 2, 8, 3, `${t.done} / ${S.buildings.length}`, "big"); sm.merge(8, 4, 8, 5, t.findings, "big"); sm.merge(8, 6, 8, 7, t.high, "big"); sm.h(8, 30);
+  sm.merge(9, 0, 9, 1, "نسبة الالتزام — " + rating(t.pct), "th"); sm.merge(9, 2, 9, 3, "مبانٍ مكتملة", "th"); sm.merge(9, 4, 9, 5, "ملاحظات مسجّلة", "th"); sm.merge(9, 6, 9, 7, "عالية الخطورة", "th");
+  sm.merge(11, 0, 11, 7, "ملخص المباني", "sec"); sm.h(11, 20);
+  ["المبنى", "مطابق", "غير مطابق", "لا ينطبق", "لم يُقيَّم", "ملاحظات", "عالية الخطورة", "نسبة الالتزام"].forEach((h, c) => sm.set(12, c, h, "th"));
+  let r = 13;
+  S.buildings.forEach(b => { const s = stats(b); [b.name, s.ok, s.no, s.na, s.pend, s.findings, s.high, pctTxt(s.pct)].forEach((v, c) => sm.set(r, c, v, c === 0 ? "text" : c === 6 && s.high ? "h" : "c")); sm.h(r, 18); r++; });
+  [ "الإجمالي", t.ok, t.no, t.na, t.pend, t.findings, t.high, pctTxt(t.pct)].forEach((v, c) => sm.set(r, c, v, "tot")); r += 2;
+  sm.merge(r, 0, r, 7, "ملاحظات عامة وتوصيات", "sec"); r++;
+  sm.merge(r, 0, r + 2, 7, S.notes || "—", "text"); r += 4;
+  CONFIG.signers.forEach((s, k) => { const c1 = [0, 3, 6][k], c2 = [2, 5, 7][k]; sm.merge(r, c1, r, c2, s, "th"); sm.merge(r + 1, c1, r + 1, c2, "الاسم: " + (k === 0 ? CONFIG.inspector : ""), "text"); sm.merge(r + 2, c1, r + 2, c2, "التوقيع:", "text"); });
+  sm.h(r + 2, 28);
+  sheets.push(sm);
+  // buildings
+  const gal = XL.Sheet("الصور", [3, 60, 3]);
+  gal.merge(1, 0, 1, 2, "الصور المرفقة — " + fmtGs(d), "title"); gal.h(1, 28);
+  let gr = 3;
+  const addPic = (id, cap) => { const p = PH[id]; if (!p) return; gal.merge(gr, 1, gr, 1, cap, "cap"); gr++; gal.img(gr, 1, p, 380); gr += Math.ceil(380 * p.h / p.w / 20) + 2; };
+  S.buildings.forEach(b => {
+    const s = stats(b), sh = XL.Sheet(sheetName(b.name, used), [5, 48, 15, 12, 11, 40, 7]);
+    sh.merge(1, 0, 1, 6, b.name + " — " + fmtGs(d), "title"); sh.h(1, 28);
+    sh.merge(2, 0, 2, 6, `نسبة الالتزام: ${pctTxt(s.pct)} (${rating(s.pct)})  |  غير مطابق: ${s.no}  |  عالية الخطورة: ${s.high}  |  المفتش: ${CONFIG.inspector}`, "sub");
+    ["م", "بند الفحص", "مرجع OSHA", "الحالة", "الخطورة", "ملاحظة", "صور"].forEach((h, c) => sh.set(4, c, h, "th")); sh.h(4, 20);
+    let rr = 5, n = 0;
+    CONFIG.groups.forEach(g => {
+      sh.merge(rr, 0, rr, 6, g.ar + " · " + g.en, "grp"); rr++;
+      g.items.forEach(() => { const i = n++, it = b.items[i];
+        sh.set(rr, 0, i + 1, "muted"); sh.set(rr, 1, ITEMS[i].t, "text"); sh.set(rr, 2, ITEMS[i].r, "muted");
+        sh.set(rr, 3, it.s ? ST[it.s] : "—", it.s || "c"); sh.set(rr, 4, it.s === "no" && it.sev ? SEV[it.sev] : "—", it.s === "no" && it.sev ? it.sev : "c");
+        sh.set(rr, 5, it.note, "text"); sh.set(rr, 6, it.ph.length || "", "c"); sh.h(rr, 20); rr++;
+        it.ph.forEach(id => addPic(id, `${b.name} — بند ${i + 1}: ${ITEMS[i].t}`));
+      });
+    });
+    if (b.extras.length) {
+      rr++; sh.merge(rr, 0, rr, 6, "ملاحظات إضافية", "sec"); rr++;
+      ["م", "وصف الملاحظة", "الموقع", "الخطورة", "", "الإجراء المطلوب", "صور"].forEach((h, c) => c !== 4 && sh.set(rr, c, h, "th")); sh.merge(rr, 3, rr, 4, "الخطورة", "th"); rr++;
+      b.extras.forEach((xx, j) => {
+        sh.set(rr, 0, j + 1, "muted"); sh.set(rr, 1, xx.desc, "text"); sh.set(rr, 2, xx.loc, "text");
+        sh.merge(rr, 3, rr, 4, xx.sev ? SEV[xx.sev] : "—", xx.sev || "c"); sh.set(rr, 5, xx.act, "text"); sh.set(rr, 6, xx.ph.length || "", "c"); sh.h(rr, 22); rr++;
+        xx.ph.forEach(id => addPic(id, `${b.name} — ملاحظة إضافية ${j + 1}${xx.loc ? " (" + xx.loc + ")" : ""}`));
+      });
+    }
+    sheets.push(sh);
+  });
+  if (gal.images.length) sheets.push(gal);
+  const blob = XL.build(sheets), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = fileBase() + ".xlsx";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast("تم تصدير ملف Excel");
+}
+$("#btnXls").onclick = () => { try { exportXlsx(); } catch (e) { console.error(e); toast("تعذّر التصدير"); } };
+
+/* ---------- start ---------- */
+(async function init() {
+  await IDB.open();
+  (await IDB.all()).forEach(p => PH[p.id] = p);
+  const saved = load();
+  if (saved && saved.buildings && saved.buildings.length === CONFIG.buildings.length) {
+    S = saved;
+    S.buildings.forEach((b, i) => b.name = CONFIG.buildings[i]);
+    if (S.date !== dayKey(new Date())) {
+      renderAll();
+      modal("جولة من يوم سابق", `توجد جولة محفوظة بتاريخ ${fmtGs(new Date(S.started))}. هل تريد متابعتها أم بدء جولة اليوم؟`,
+        [["بدء جولة اليوم", startNew, true], ["متابعة السابقة"]]);
+      return;
+    }
+  } else { S = newRound(); save(); }
+  renderAll();
+})();
+</script>
+</body>
+</html>
